@@ -1,0 +1,24 @@
+package com.algafood.algafood_api.api;
+
+import java.time.LocalDateTime;
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+
+import lombok.Builder;
+import lombok.Getter;
+
+// O Jackson deve incluir apenas propriedades não nulas
+@JsonInclude(Include.NON_NULL)
+@Getter
+@Builder
+public class Problem {
+
+    private Integer status;
+    private LocalDateTime timestamp;
+    private String type; // NOVO: URI que identifica o tipo do erro (RFC 7807)
+    private String title; // NOVO: Título resumido (RFC 7807), usado para logs
+    private String detail;
+    private String instance; // NOVO: URI do path onde o erro ocorreu
+}
+

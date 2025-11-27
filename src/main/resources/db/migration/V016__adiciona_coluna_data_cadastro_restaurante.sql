@@ -1,0 +1,1 @@
+alter table restaurante add data_cadastro datetime(6);

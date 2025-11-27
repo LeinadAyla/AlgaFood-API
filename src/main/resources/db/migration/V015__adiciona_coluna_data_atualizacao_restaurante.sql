@@ -1,0 +1,1 @@
+alter table restaurante add data_atualizacao datetime(6);
