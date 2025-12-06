@@ -11,10 +11,8 @@ import jakarta.persistence.ManyToOne;
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
 
-import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-@Data
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
 public class Cidade {
@@ -29,9 +27,32 @@ public class Cidade {
 
     @ManyToOne
     @JoinColumn(nullable = false)
-    // ESSENCIAL: Garante que o banco de dados proíba a exclusão
-    // do estado pai se houver cidades filhas (Dispara o 409)
-    @OnDelete(action = OnDeleteAction.RESTRICT) 
+    @OnDelete(action = OnDeleteAction.RESTRICT)
     private Estado estado;
 
+    // ===== Getters e Setters explícitos =====
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public Estado getEstado() {
+        return estado;
+    }
+
+    public void setEstado(Estado estado) {
+        this.estado = estado;
+    }
 }

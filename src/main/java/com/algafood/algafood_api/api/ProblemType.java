@@ -1,8 +1,5 @@
 package com.algafood.algafood_api.api;
 
-import lombok.Getter;
-
-@Getter
 public enum ProblemType {
 
     RECURSO_NAO_ENCONTRADO("/recurso-nao-encontrado", "Recurso não encontrado"),
@@ -11,13 +8,21 @@ public enum ProblemType {
     MIDIA_NAO_SUPORTADA("/midia-nao-suportada", "Mídia não suportada"),
     DADOS_INVALIDOS("/dados-invalidos", "Dados inválidos"),
     MENSAGEM_INCOMPREENSIVEL("/mensagem-incompreensivel", "Mensagem incompreensível"),
-    ERRO_DE_SISTEMA("/erro-de-sistema", "Erro de sistema"); // NOVO TIPO PARA 500 Internal Server Error
+    ERRO_DE_SISTEMA("/erro-de-sistema", "Erro de sistema"); // Tipo para 500 Internal Server Error
 
-    private String title;
-    private String uri;
+    private final String title;
+    private final String uri;
 
     ProblemType(String path, String title) {
         this.uri = "https://algafood.com.br" + path;
         this.title = title;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getUri() {
+        return uri;
     }
 }
